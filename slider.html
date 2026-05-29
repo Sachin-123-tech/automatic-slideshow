@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <link rel="stylesheet" href="slider.css">
+</head>
+<body>
+<div class="slideBox">  
+    <h1>Image Slider</h1>
+
+      <div class="slider" onmouseover="stop()" onmouseout="start()"> >
+        <img src="./image/download (12).jpeg" alt="Image 1">
+        <img src="./image/relamebuds.jpeg" alt="Image 2">
+        <img src="./image/Wireless Earbuds, Bluetooth 5_3 Headphones In Ear with 4 ENC Noise Cancelling Mic, LED Display.jpeg" alt="Image 3">   
+        <img src="./image/laptop1.jpeg" alt="Image 3">   
+        <img src="./image/laptop2.jpeg" alt="Image 3">   
+        <img src="./image/download (13).jpeg" alt="Image 3">  
+        </div>
+    </div>
+
+    <script>
+    
+    let slider = document.querySelector('.slider');
+     
+    let imgs = slider.querySelectorAll('img');
+    let length = imgs.length;
+    console.log(length);
+    let curentimg = 0;
+
+    function sliderfun(){
+        curentimg++;
+        if(curentimg == length-2){
+            curentimg = 0;
+        }
+        slider.style.transform = `translateX(${-curentimg * 300}px)`;
+    }
+
+    let sliderInterval = setInterval(sliderfun,2000);
+
+    
+function stop(){
+    clearInterval(sliderInterval);
+}
+
+function start(){
+    sliderInterval = setInterval(sliderfun,1000);
+}
+ 
+    </script>
+</body>
+</html>
